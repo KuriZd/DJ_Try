@@ -20,6 +20,7 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
+from core.api.views import health_check
 from core.compartir import compartir_publicacion
 
 
@@ -36,6 +37,7 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
+    path('', health_check, name='health'),
     path('admin/', admin.site.urls),
     path('api/', include('core.api.urls')),
     # Fuera de /api/: es una pagina para rastreadores de vista previa, no JSON.
